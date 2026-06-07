@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Closet Fitness — Moda fitness feminina em Araras/SP. Peças exclusivas para usar dentro e fora da academia." />
+  <title>Closet Fitness — Moda Fitness Feminina | Araras/SP</title>
+
+  <!-- Google Fonts: Playfair Display + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '889842969838221');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=889842969838221&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+
+  <style>
+    /* =============================================
+       RESET E BASE
+    ============================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #2D2D2D;
+      background-color: #FFFFFF;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* =============================================
+       ANIMAÇÃO FADE-IN (Intersection Observer)
+    ============================================= */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =============================================
+       TIPOGRAFIA GLOBAL
+    ============================================= */
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      color: #1A1A1A;
+      line-height: 1.2;
+    }
+
+    p {
+      color: #2D2D2D;
+    }
+
+    /* =============================================
+       BOTÕES
+    ============================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 32px;
+      border-radius: 50px;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      border: none;
+      transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    /* Botão primário — rosa/lilás */
+    .btn-primary {
+      background-color: #C084C0;
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background-color: #a96aa9;
+    }
+
+    /* Botão WhatsApp — verde */
+    .btn-whatsapp {
+      background-color: #25D366;
+      color: #FFFFFF;
+      font-size: 1.1rem;
+      padding: 18px 36px;
+    }
+
+    .btn-whatsapp:hover {
+      background-color: #1ebe5a;
+    }
+
+    /* Botão Instagram — fundo branco, texto rosa */
+    .btn-instagram {
+      background-color: #FFFFFF;
+      color: #C084C0;
+      border: 2px solid #FFFFFF;
+    }
+
+    .btn-instagram:hover {
+      background-color: #f0e0f0;
+      border-color: #f0e0f0;
+    }
+
+    /* =============================================
+       SEÇÃO 1 — HERO
+    ============================================= */
+    .hero {
+      background: linear-gradient(135deg, #FFFFFF 0%, #fdf5fd 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Detalhe decorativo de fundo */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -120px;
+      right: -120px;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(192, 132, 192, 0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px;
+      left: -80px;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(192, 132, 192, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Logo em texto estilizado */
+    .hero-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 400;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #C084C0;
+      margin-bottom: 48px;
+    }
+
+    .hero-logo span {
+      display: block;
+      font-size: 0.75rem;
+      letter-spacing: 8px;
+      color: #2D2D2D;
+      margin-top: 4px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      max-width: 680px;
+      margin-bottom: 24px;
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      max-width: 540px;
+      color: #555;
+      margin-bottom: 40px;
+      line-height: 1.7;
+    }
+
+    /* =============================================
+       SEÇÃO 2 — BENEFÍCIOS
+    ============================================= */
+    .beneficios {
+      background-color: #F5F5F5;
+      padding: 80px 24px;
+    }
+
+    .beneficios .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .beneficios-titulo {
+      text-align: center;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      margin-bottom: 56px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background-color: #FFFFFF;
+      border-radius: 16px;
+      padding: 40px 32px;
+      text-align: center;
+      border: 1px solid #ece8ec;
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card-icone {
+      width: 60px;
+      height: 60px;
+      background-color: #fdf0fd;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+    }
+
+    .card-icone svg {
+      width: 28px;
+      height: 28px;
+      color: #C084C0;
+      fill: #C084C0;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: #666;
+      line-height: 1.65;
+    }
+
+    /* =============================================
+       SEÇÃO 3 — DESTAQUE / CTA INSTAGRAM
+    ============================================= */
+    .destaque {
+      background-color: #C084C0;
+      padding: 80px 24px;
+      text-align: center;
+    }
+
+    .destaque .container {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .destaque h2 {
+      color: #FFFFFF;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      margin-bottom: 16px;
+    }
+
+    .destaque p {
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 1.05rem;
+      margin-bottom: 36px;
+      line-height: 1.7;
+    }
+
+    /* =============================================
+       SEÇÃO 4 — CONTATO / WHATSAPP
+    ============================================= */
+    .contato {
+      background-color: #FFFFFF;
+      padding: 80px 24px;
+      text-align: center;
+    }
+
+    .contato .container {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .contato h2 {
+      font-size: clamp(1.8rem, 4vw, 2.4rem);
+      margin-bottom: 16px;
+    }
+
+    .contato p {
+      font-size: 1.05rem;
+      color: #666;
+      margin-bottom: 36px;
+      line-height: 1.7;
+    }
+
+    /* =============================================
+       RODAPÉ
+    ============================================= */
+    .rodape {
+      background-color: #1A1A1A;
+      padding: 32px 24px;
+      text-align: center;
+    }
+
+    .rodape p {
+      color: #999;
+      font-size: 0.875rem;
+      margin-bottom: 8px;
+    }
+
+    .rodape a {
+      color: #C084C0;
+      text-decoration: none;
+      font-size: 0.875rem;
+      transition: color 0.2s ease;
+    }
+
+    .rodape a:hover {
+      color: #d9a8d9;
+    }
+
+    /* =============================================
+       BOTÃO FLUTUANTE DE WHATSAPP
+    ============================================= */
+    .whatsapp-flutuante {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 999;
+      width: 60px;
+      height: 60px;
+      background-color: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4);
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .whatsapp-flutuante:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 24px rgba(37, 211, 102, 0.5);
+    }
+
+    .whatsapp-flutuante svg {
+      width: 32px;
+      height: 32px;
+      fill: #FFFFFF;
+    }
+
+    /* Tooltip do botão flutuante */
+    .whatsapp-flutuante::before {
+      content: 'Fale conosco';
+      position: absolute;
+      right: 72px;
+      background-color: #1A1A1A;
+      color: #FFFFFF;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 6px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .whatsapp-flutuante:hover::before {
+      opacity: 1;
+    }
+
+    /* =============================================
+       RESPONSIVO — MOBILE
+    ============================================= */
+    @media (max-width: 768px) {
+      .hero {
+        padding: 64px 20px;
+        min-height: auto;
+        padding-top: 80px;
+        padding-bottom: 80px;
+      }
+
+      .beneficios,
+      .destaque,
+      .contato {
+        padding: 48px 20px;
+      }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .card {
+        padding: 32px 24px;
+      }
+
+      .btn {
+        padding: 14px 24px;
+        font-size: 0.95rem;
+      }
+
+      .btn-whatsapp {
+        padding: 16px 28px;
+        font-size: 1rem;
+      }
+
+      /* Garante que o botão flutuante não sobreponha o conteúdo inferior */
+      .whatsapp-flutuante {
+        bottom: 20px;
+        right: 20px;
+        width: 54px;
+        height: 54px;
+      }
+
+      .whatsapp-flutuante svg {
+        width: 28px;
+        height: 28px;
+      }
+
+      /* Esconde tooltip no mobile */
+      .whatsapp-flutuante::before {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =============================================
+       SEÇÃO 1 — HERO
+  ============================================= -->
+  <section class="hero">
+    <div class="fade-in">
+      <!-- Logo em texto estilizado -->
+      <div class="hero-logo">
+        Closet Fitness
+        <span>Araras · SP</span>
+      </div>
+
+      <h1>Moda fitness para você usar dentro e fora da academia</h1>
+
+      <p>
+        Peças exclusivas, confortáveis e cheias de estilo para a mulher que
+        não abre mão de se sentir bem em qualquer momento.
+      </p>
+
+      <!-- CTA principal — WhatsApp -->
+      <a
+        href="https://wa.me/5519997546357?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20ver%20a%20cole%C3%A7%C3%A3o%20da%20Closet%20Fitness%20%F0%9F%98%8A"
+        class="btn btn-primary"
+        onclick="dispararEventoContact(event)"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Ver coleção no WhatsApp"
+      >
+        <!-- Ícone WhatsApp inline -->
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        Ver coleção no WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <!-- =============================================
+       SEÇÃO 2 — BENEFÍCIOS
+  ============================================= -->
+  <section class="beneficios">
+    <div class="container">
+      <h2 class="beneficios-titulo fade-in">Por que escolher a Closet Fitness?</h2>
+
+      <div class="cards-grid">
+
+        <!-- Card 1 — Qualidade -->
+        <div class="card fade-in">
+          <div class="card-icone" aria-hidden="true">
+            <!-- Ícone estrela -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+            </svg>
+          </div>
+          <h3>Qualidade premium</h3>
+          <p>Tecidos selecionados com modelagem que valoriza o corpo em cada detalhe.</p>
+        </div>
+
+        <!-- Card 2 — Versatilidade -->
+        <div class="card fade-in">
+          <div class="card-icone" aria-hidden="true">
+            <!-- Ícone coração -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+          </div>
+          <h3>Para todos os momentos</h3>
+          <p>Da academia ao dia a dia, looks que combinam com você em qualquer situação.</p>
+        </div>
+
+        <!-- Card 3 — Envios -->
+        <div class="card fade-in">
+          <div class="card-icone" aria-hidden="true">
+            <!-- Ícone caminhão -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M1 3h15v13H1V3zm15 4h3l3 3v6h-6V7zm-13 9a2 2 0 1 0 4 0 2 2 0 0 0-4 0zm14 0a2 2 0 1 0 4 0 2 2 0 0 0-4 0z" fill-rule="evenodd"/>
+            </svg>
+          </div>
+          <h3>Envios para todo o Brasil</h3>
+          <p>Receba em casa com segurança e agilidade, onde você estiver.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       SEÇÃO 3 — DESTAQUE / CTA INSTAGRAM
+  ============================================= -->
+  <section class="destaque">
+    <div class="container fade-in">
+      <h2>Novas peças chegando toda semana</h2>
+      <p>
+        Siga no Instagram e fique por dentro de tudo que chega na loja.
+        Novidades, lançamentos e looks incríveis esperando por você.
+      </p>
+      <a
+        href="https://www.instagram.com/closet.fitness18"
+        class="btn btn-instagram"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Ver perfil no Instagram @closet.fitness18"
+      >
+        <!-- Ícone Instagram inline -->
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+        </svg>
+        Ver no Instagram @closet.fitness18
+      </a>
+    </div>
+  </section>
+
+  <!-- =============================================
+       SEÇÃO 4 — CONTATO / WHATSAPP
+  ============================================= -->
+  <section class="contato">
+    <div class="container fade-in">
+      <h2>Fale com a gente agora</h2>
+      <p>
+        Tire suas dúvidas, veja disponibilidade e receba atendimento
+        personalizado direto no WhatsApp.
+      </p>
+      <a
+        href="https://wa.me/5519997546357?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20ver%20a%20cole%C3%A7%C3%A3o%20da%20Closet%20Fitness%20%F0%9F%98%8A"
+        class="btn btn-whatsapp"
+        onclick="dispararEventoContact(event)"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chamar no WhatsApp"
+      >
+        <!-- Ícone WhatsApp inline -->
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        Chamar no WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <!-- =============================================
+       RODAPÉ
+  ============================================= -->
+  <footer class="rodape">
+    <p>© 2026 Closet Fitness Araras — Todos os direitos reservados</p>
+    <a
+      href="https://www.instagram.com/closet.fitness18"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Instagram da Closet Fitness"
+    >
+      @closet.fitness18
+    </a>
+  </footer>
+
+  <!-- =============================================
+       BOTÃO FLUTUANTE DE WHATSAPP
+  ============================================= -->
+  <a
+    href="https://wa.me/5519997546357?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20ver%20a%20cole%C3%A7%C3%A3o%20da%20Closet%20Fitness%20%F0%9F%98%8A"
+    class="whatsapp-flutuante"
+    onclick="dispararEventoContact(event)"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Abrir WhatsApp"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
+
+  <!-- =============================================
+       JAVASCRIPT
+  ============================================= -->
+  <script>
+    /* --------------------------------------------------
+       Função: dispara o evento Contact no Meta Pixel
+       antes de abrir o link do WhatsApp
+    -------------------------------------------------- */
+    function dispararEventoContact(evento) {
+      if (typeof fbq === 'function') {
+        fbq('track', 'Contact');
+      }
+      /* Permite que o link abra normalmente após o disparo */
+    }
+
+    /* --------------------------------------------------
+       Animação fade-in com Intersection Observer
+       Ativa a classe .visible quando o elemento
+       entra no viewport (threshold de 15%)
+    -------------------------------------------------- */
+    (function () {
+      var elementos = document.querySelectorAll('.fade-in');
+
+      var observador = new IntersectionObserver(
+        function (entradas) {
+          entradas.forEach(function (entrada) {
+            if (entrada.isIntersecting) {
+              entrada.target.classList.add('visible');
+              /* Para de observar após animar — evita re-trigger */
+              observador.unobserve(entrada.target);
+            }
+          });
+        },
+        { threshold: 0.15 }
+      );
+
+      elementos.forEach(function (el) {
+        observador.observe(el);
+      });
+    })();
+  </script>
+
+</body>
+</html>
